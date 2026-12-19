@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { getThemePref, setThemePref, type ThemePref } from "@/lib/theme";
 import { Segmented } from "@/components/ui/Segmented";
+import { notify } from "@/lib/feedback";
 
 export function AppearanceSection() {
   const [pref, setPref] = useState<ThemePref>("system");
@@ -16,6 +17,7 @@ export function AppearanceSection() {
         onChange={(next) => {
           setPref(next);
           setThemePref(next);
+          notify(`Theme: ${next === "system" ? "follow device" : next}`, { kind: "info" });
         }}
         options={[
           { value: "system", label: "System" },

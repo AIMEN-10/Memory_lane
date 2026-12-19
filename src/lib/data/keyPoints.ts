@@ -1,6 +1,8 @@
 import { db } from "../db/client";
 import { newId } from "../db/ids";
 import type { KeyPoint } from "../db/schema";
+import { notify } from "../feedback";
+import { deleteWithUndo } from "./undo";
 
 export const MAX_PINNED = 5;
 
@@ -34,10 +36,12 @@ export async function addKeyPoint(personId: string, text: string): Promise<void>
     createdAt: now,
     updatedAt: now,
   });
+  notify("Key point added");
 }
 
 export async function updateKeyPointText(id: string, text: string): Promise<void> {
   await db().keyPoints.update(id, { text: text.trim(), updatedAt: Date.now() });
+  notify("Key point updated");
 }
 
 export async function setKeyPointPinned(id: string, pinned: boolean): Promise<void> {
@@ -55,8 +59,9 @@ export async function setKeyPointPinned(id: string, pinned: boolean): Promise<vo
     }
     await d.keyPoints.update(id, { pinned, updatedAt: Date.now() });
   });
+  notify(pinned ? "Pinned" : "Unpinned");
 }
 
 export async function deleteKeyPoint(id: string): Promise<void> {
-  await db().keyPoints.delete(id);
+  await deleteWithUndo(db().keyPoints, id, "Key point deleted");
 }

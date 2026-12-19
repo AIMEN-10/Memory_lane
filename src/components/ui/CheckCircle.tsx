@@ -25,7 +25,7 @@ export function CheckCircle({
       <span
         className={cn(
           "flex h-6 w-6 items-center justify-center rounded-full border transition-colors duration-quick ease-soft",
-          checked ? "border-transparent bg-accent text-accent-ink" : "border-faint text-transparent",
+          checked ? "border-transparent bg-accent-gradient text-accent-ink shadow-glow" : "border-faint text-transparent",
         )}
       >
         <CheckIcon className="h-3.5 w-3.5" />

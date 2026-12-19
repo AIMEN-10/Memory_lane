@@ -19,7 +19,7 @@ import { EditIcon, PinIcon, TrashIcon } from "@/components/ui/icons";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { cn } from "@/lib/cn";
-import { InlineConfirm, InlineEditor } from "./InlineParts";
+import { InlineEditor } from "./InlineParts";
 
 export function KeyPointsSection({ personId }: { personId: string }) {
   const points = useKeyPoints(personId);
@@ -89,7 +89,7 @@ function KeyPointItem({
   pinLocked: boolean;
   onPinError: (message: string | null) => void;
 }) {
-  const [mode, setMode] = useState<"view" | "edit" | "delete">("view");
+  const [mode, setMode] = useState<"view" | "edit">("view");
 
   const togglePin = async () => {
     onPinError(null);
@@ -131,18 +131,11 @@ function KeyPointItem({
               <IconButton label="Edit key point" onClick={() => setMode("edit")}>
                 <EditIcon />
               </IconButton>
-              <IconButton label="Delete key point" onClick={() => setMode("delete")}>
+              <IconButton label="Delete key point" onClick={() => deleteKeyPoint(point.id)}>
                 <TrashIcon />
               </IconButton>
             </div>
           </div>
-          {mode === "delete" && (
-            <InlineConfirm
-              message="Delete this key point?"
-              onConfirm={() => deleteKeyPoint(point.id)}
-              onCancel={() => setMode("view")}
-            />
-          )}
         </>
       )}
     </li>

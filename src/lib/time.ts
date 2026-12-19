@@ -86,3 +86,8 @@ export function formatShortDate(key: string): string {
 export function dayMiddle(key: string): number {
   return (fromDateInputValue(key) ?? 0) + 12 * 60 * 60 * 1000;
 }
+
+/** "3:42 PM" */
+export function formatTimeOfDay(ts: number): string {
+  return new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(ts);
+}

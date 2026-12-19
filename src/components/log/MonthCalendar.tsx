@@ -28,9 +28,9 @@ export function MonthCalendar({ year, monthIndex, entryDates, onChangeMonth }: M
   const next = shiftMonth(year, monthIndex, 1);
 
   return (
-    <section aria-label="Calendar">
+    <section aria-label="Calendar" className="rounded-card border border-hairline border-line bg-surface p-4 shadow-card">
       <div className="mb-2 flex items-center justify-between">
-        <h2 className="text-headline font-semibold" aria-live="polite">
+        <h2 className="font-display text-headline font-semibold" aria-live="polite">
           {monthLabel(year, monthIndex)}
         </h2>
         <div className="-mr-2 flex">
@@ -68,7 +68,7 @@ export function MonthCalendar({ year, monthIndex, entryDates, onChangeMonth }: M
               <span
                 className={cn(
                   "flex h-9 w-9 items-center justify-center rounded-full text-callout",
-                  isToday && "bg-accent-soft font-medium text-accent-text",
+                  isToday && "bg-accent-gradient font-medium text-accent-ink shadow-glow",
                 )}
               >
                 {cell.day}

@@ -11,7 +11,8 @@ import { getDream, listDreams } from "./dreams";
 import { listMedia, listMediaForDate, listMediaForPerson } from "./media";
 import { countEverything, listCatchUps } from "./home";
 import { searchAll, type SearchHit } from "./search";
-import { getLogByDate, listLogsForPerson, listLogsInMonth } from "./dailyLogs";
+import { listLogsForDate, listLogsForPerson, listLogsInMonth } from "./dailyLogs";
+import { loadDashboard, type DashboardData } from "./dashboard";
 
 /*
   Every hook returns `undefined` while loading, then the data. Screens render a
@@ -40,9 +41,13 @@ export function useOpenReminders(personId: string | null): Reminder[] | undefine
   return useLiveQuery(async () => (personId ? listOpenReminders(personId) : []), [personId]);
 }
 
-/** `null` means "no entry that day"; `undefined` means "still loading". */
-export function useLogForDate(date: string): DailyLog | null | undefined {
-  return useLiveQuery(async () => (await getLogByDate(date)) ?? null, [date]);
+/** Every entry for one day, newest first; `undefined` while loading. */
+export function useLogsForDate(date: string): DailyLog[] | undefined {
+  return useLiveQuery(() => listLogsForDate(date), [date]);
+}
+
+export function useDashboard(): DashboardData | undefined {
+  return useLiveQuery(() => loadDashboard(), []);
 }
 
 export function useLogsInMonth(year: number, monthIndex: number): DailyLog[] | undefined {

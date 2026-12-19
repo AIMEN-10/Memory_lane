@@ -23,7 +23,7 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
             onClick={() => onChange(option.value)}
             className={cn(
               "min-h-[44px] rounded-[12px] px-3 text-callout font-medium transition-colors duration-quick ease-soft",
-              selected ? "bg-surface text-ink" : "text-muted hover:text-ink",
+              selected ? "bg-surface text-ink shadow-card" : "text-muted hover:text-ink",
             )}
           >
             {option.label}

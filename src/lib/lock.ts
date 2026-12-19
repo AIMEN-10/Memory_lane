@@ -1,4 +1,5 @@
 import { base64ToBytes, bytesToBase64 } from "./base64";
+import { notify } from "./feedback";
 
 /*
   Optional passcode. Only a salted PBKDF2-SHA-256 hash is stored, never the
@@ -59,6 +60,7 @@ export async function setPasscode(pin: string): Promise<void> {
     length: pin.length,
   };
   localStorage.setItem(KEY, JSON.stringify(record));
+  notify("Passcode turned on");
 }
 
 export async function verifyPasscode(pin: string): Promise<boolean> {
@@ -70,6 +72,7 @@ export async function verifyPasscode(pin: string): Promise<boolean> {
 
 export function removePasscode(): void {
   localStorage.removeItem(KEY);
+  notify("Passcode turned off", { kind: "info" });
 }
 
 /** Auto-lock after the app has been in the background this long. */

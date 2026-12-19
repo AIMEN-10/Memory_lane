@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLogsInMonth } from "@/lib/data";
-import { formatShortDate } from "@/lib/time";
+import { formatShortDate, formatTimeOfDay } from "@/lib/time";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { MonthCalendar } from "./MonthCalendar";
@@ -51,7 +51,10 @@ export function LogHome() {
                   href={logDayHref(log.date)}
                   className="flex min-h-[4.5rem] items-start gap-4 py-3 transition-colors duration-quick ease-soft hover:bg-sunken active:bg-sunken"
                 >
-                  <span className="w-24 shrink-0 text-callout text-muted">{formatShortDate(log.date)}</span>
+                  <span className="w-24 shrink-0">
+                    <span className="block text-callout text-muted">{formatShortDate(log.date)}</span>
+                    <span className="block text-caption text-faint">{formatTimeOfDay(log.createdAt)}</span>
+                  </span>
                   <span className="min-w-0 flex-1">
                     {log.text ? (
                       <span className="line-clamp-2 whitespace-pre-wrap break-words">{log.text}</span>

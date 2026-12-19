@@ -45,19 +45,30 @@ Installing needs HTTPS (or `localhost`). The camera, passcode and notifications 
 
 | Screen | Address | What it does |
 | --- | --- | --- |
-| Today | `/` | Home. Today's log prompt, reminders due, people to catch up with, backup reminder. Shortcuts to Search and Capture. |
+| Home | `/` | The dashboard. Today's log prompt, six quick numbers (open reminders, people, entries and dreams this month, photos and clips, recordings) that link to their screens, quick-add buttons, a mood strip for the last 7 days, reminders due, people to catch up with, recent activity, backup reminder. |
+| More | `/more` | Everything that is not one of the four daily tabs, grouped. |
 | People | `/people` | Everyone you remember. Search by name, relation or tag; filter by tag. |
 | Add / edit person | `/people/new`, `/people/edit?id=` | Name, photo, how you know them, tags, next catch-up date. Delete removes their notes and reminders too. |
-| Person | `/people/view?id=` | Key points (pin up to 5), follow-up reminders, photos and clips, timeline of notes and tagged daily entries, next catch-up. |
+| Person | `/people/view?id=` | Key points (pin up to 5), photos, clips and recordings attached to them, timeline of notes and tagged daily entries, next catch-up. |
 | Before you meet | `/people/meet?id=` | The recall card: pinned and top key points, last three notes, last time you talked, open follow-ups, and a box to add a note right after talking. |
 | Log | `/log` | Month calendar with a dot on every day that has an entry, plus that month's entries. |
-| Day | `/log/day?date=` | One entry per day: mood, text, tagged people, photos and clips from that day. Opens on today. |
+| Day | `/log/day?date=` | As many entries as you like for a day, each with its own mood, text and tagged people. Add, edit or delete (with Undo). Shows photos and recordings from that day. Opens on today. |
 | Dreams | `/dreams`, `/dreams/new`, `/dreams/edit?id=` | Quick-capture dream notes with date and tags, search and tag filter. Separate from the daily log. |
 | Reminders | `/reminders`, `/reminders/new`, `/reminders/edit?id=` | Overdue, today, upcoming and done. Free-standing or linked to a person. |
 | Capture | `/capture` | Camera for a photo or a clip of up to 10 seconds, with four looks (Warm, Cool, Mono, Fade). Attach to a person and a day. Falls back to choosing a file when no camera is available. |
-| Library | `/capture/library` | Every saved photo and clip, newest first. Open, change attachment, delete. |
+| Library | `/capture/library` | Every saved photo and clip, newest first. Open or delete. Recordings are on the Sound recorder screen. |
+| Sound recorder | `/recorder` | Record up to 10 minutes of audio with a live level meter, listen back, give it a title, attach it to a person and a day. Saved recordings are listed with a player each. |
 | Search | `/search` | Searches people, key points, notes, daily entries, dreams and reminders at once. |
 | Settings | `/settings` | Theme, passcode, notifications, export and import, storage, install, delete all data. |
+
+## Navigation
+
+- **Phones:** a bottom bar with Home, People, Log, Reminders and More. Dreams, Camera, Sound recorder, Library, Search and Settings are one tap from More.
+- **Tablets and desktop (including Windows):** a left sidebar lists every screen in groups.
+
+## Feedback
+
+Every save, edit and delete shows a short message ("Note saved"). Deleting a note, key point, entry, dream, reminder, photo, clip or recording also shows **Undo** for a few seconds. Unexpected errors show a message instead of failing silently.
 
 ## Your data
 
@@ -85,6 +96,8 @@ scripts/           build-sw.mjs (service worker), preview.mjs (static preview se
 ```
 
 ## Known limitations
+
+- **Recordings** are saved in the format your browser records (WebM or MP4). Leaving the recorder screen while recording discards the take.
 
 - **Notifications** appear only while the app is open or running in the background. Without a push server, no browser can wake a closed app. The Today list always shows what is due.
 - **Looks on photos and clips** are applied when displayed; the saved original is untouched. A downloaded copy of the original does not carry the look.

@@ -1,6 +1,8 @@
 import { db } from "../db/client";
 import { newId } from "../db/ids";
 import type { Reminder } from "../db/schema";
+import { notify } from "../feedback";
+import { deleteWithUndo } from "./undo";
 
 export interface ReminderInput {
   text: string;
@@ -39,6 +41,7 @@ export async function addReminder(input: ReminderInput): Promise<string> {
   };
   if (input.personId) reminder.personId = input.personId;
   await db().reminders.add(reminder);
+  notify("Reminder added");
   return reminder.id;
 }
 
@@ -52,14 +55,19 @@ export async function updateReminder(id: string, input: ReminderInput): Promise<
     notifiedAt: undefined,
     updatedAt: Date.now(),
   });
+  notify("Reminder updated");
 }
 
 export async function setReminderDone(id: string, done: boolean): Promise<void> {
   await db().reminders.update(id, { done, updatedAt: Date.now() });
+  notify(done ? "Marked done" : "Marked not done", {
+    // Undo flips it back without announcing again.
+    undo: () => db().reminders.update(id, { done: !done, updatedAt: Date.now() }).then(() => undefined),
+  });
 }
 
 export async function deleteReminder(id: string): Promise<void> {
-  await db().reminders.delete(id);
+  await deleteWithUndo(db().reminders, id, "Reminder deleted");
 }
 
 export async function markNotified(ids: readonly string[]): Promise<void> {

@@ -19,8 +19,8 @@ export function FloatingAction({ href, children }: { href: string; children: Rea
       <Link
         href={href}
         className={
-          "pointer-events-auto flex min-h-[56px] items-center gap-2 rounded-card bg-accent px-5 text-body font-medium text-accent-ink " +
-          "transition-opacity duration-quick ease-soft hover:opacity-90 active:opacity-90"
+          "pointer-events-auto flex min-h-[56px] items-center gap-2 rounded-full bg-accent-gradient px-6 text-body font-medium text-accent-ink shadow-glow " +
+          "transition-[transform,filter] duration-quick ease-soft hover:brightness-110 active:scale-[0.97]"
         }
       >
         <PlusIcon className="h-5 w-5" />

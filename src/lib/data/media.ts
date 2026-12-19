@@ -1,11 +1,15 @@
 import { db } from "../db/client";
 import { newId } from "../db/ids";
 import type { MediaItem } from "../db/schema";
+import { notify } from "../feedback";
+import { deleteWithUndo } from "./undo";
 
 export interface MediaInput {
   blob: Blob;
-  type: "image" | "video";
+  type: "image" | "video" | "audio";
   date: string;
+  title?: string;
+  durationMs?: number;
   personId?: string | null;
   filter?: string;
 }
@@ -20,12 +24,16 @@ export async function addMedia(input: MediaInput): Promise<string> {
   };
   if (input.personId) item.personId = input.personId;
   if (input.filter && input.filter !== "original") item.filter = input.filter;
+  if (input.title?.trim()) item.title = input.title.trim();
+  if (input.durationMs !== undefined) item.durationMs = input.durationMs;
   await db().media.add(item);
+  notify(input.type === "audio" ? "Recording saved" : "Saved to your library");
   return item.id;
 }
 
 export async function deleteMedia(id: string): Promise<void> {
-  await db().media.delete(id);
+  const item = await db().media.get(id);
+  await deleteWithUndo(db().media, id, item?.type === "audio" ? "Recording deleted" : "Deleted from your library");
 }
 
 const newestFirst = (items: MediaItem[]) => items.sort((a, b) => b.createdAt - a.createdAt);

@@ -13,7 +13,7 @@ export function UpdateBanner() {
     <div
       role="status"
       className={
-        "fixed inset-x-4 z-20 mx-auto flex max-w-md items-center justify-between gap-3 rounded-card border border-hairline border-line bg-surface p-3 pl-5 " +
+        "fixed inset-x-4 z-20 mx-auto flex max-w-md items-center justify-between gap-3 rounded-card border border-hairline border-line bg-surface p-3 pl-5 shadow-lift " +
         "bottom-[calc(theme(spacing.tabbar)+env(safe-area-inset-bottom)+0.75rem)] md:bottom-6 md:left-60"
       }
     >

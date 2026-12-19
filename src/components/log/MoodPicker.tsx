@@ -25,8 +25,8 @@ export function MoodPicker({ value, onChange }: MoodPickerProps) {
               "flex min-h-[4.25rem] flex-col items-center justify-center gap-1 rounded-control border border-hairline",
               "transition-colors duration-quick ease-soft",
               selected
-                ? "border-transparent bg-accent-soft text-accent-text"
-                : "border-line text-muted hover:bg-sunken active:bg-sunken",
+                ? "border-accent-text bg-accent-soft text-accent-text shadow-soft"
+                : "border-line bg-surface text-muted shadow-soft hover:bg-sunken active:bg-sunken",
             )}
           >
             <MoodIcon mood={mood} className="h-7 w-7" />

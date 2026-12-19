@@ -41,7 +41,7 @@ export type Mood = 1 | 2 | 3 | 4 | 5;
 
 export interface DailyLog {
   id: string;
-  /** Unique per day. */
+  /** Several entries can share a day; `createdAt` orders them. */
   date: string;
   mood?: Mood;
   text: string;
@@ -76,8 +76,12 @@ export interface Reminder {
 export interface MediaItem {
   id: string;
   blob: Blob;
-  type: "image" | "video";
+  type: "image" | "video" | "audio";
   personId?: string;
+  /** Optional name, used for sound recordings. */
+  title?: string;
+  /** Length of a recording in milliseconds. */
+  durationMs?: number;
   date: string;
   /** Id of a CSS filter (see lib/filters.ts). Applied on display, so the original is untouched. */
   filter?: string;

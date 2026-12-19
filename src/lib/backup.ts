@@ -1,5 +1,6 @@
 import { db } from "./db/client";
 import { base64ToBytes, bytesToBase64 } from "./base64";
+import { notify } from "./feedback";
 
 /*
   One JSON file holds everything. Photos and clips are stored inline as base64
@@ -54,6 +55,7 @@ export async function exportAll(): Promise<Blob> {
     data[name] = await Promise.all(rows.map((row) => encodeRecord(row)));
   }
   const payload = { app: FORMAT, version: VERSION, exportedAt: new Date().toISOString(), data };
+  notify("Backup created");
   return new Blob([JSON.stringify(payload)], { type: "application/json" });
 }
 
@@ -101,17 +103,11 @@ export async function importAll(json: string): Promise<ImportCounts> {
   await d.transaction("rw", TABLES.map((t) => d.table(t)), async () => {
     for (const name of TABLES) {
       const rows = records[name];
-      if (name === "dailyLogs") {
-        // One entry per day: an incoming entry replaces a different one for the same date.
-        for (const log of rows) {
-          const existing = await d.dailyLogs.where("date").equals(log.date as string).first();
-          if (existing && existing.id !== log.id) await d.dailyLogs.delete(existing.id);
-        }
-      }
       if (rows.length > 0) await d.table(name).bulkPut(rows);
       counts[name] = rows.length;
     }
   });
+  notify("Backup imported");
   return counts;
 }
 
@@ -121,6 +117,7 @@ export async function eraseAllData(): Promise<void> {
   await d.transaction("rw", TABLES.map((t) => d.table(t)), async () => {
     for (const name of TABLES) await d.table(name).clear();
   });
+  notify("All data deleted", { kind: "info" });
 }
 
 export function backupFileName(now = new Date()): string {

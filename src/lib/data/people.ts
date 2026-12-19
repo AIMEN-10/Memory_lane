@@ -1,6 +1,7 @@
 import { db } from "../db/client";
 import { newId } from "../db/ids";
 import type { Person } from "../db/schema";
+import { notify } from "../feedback";
 import { normalizeTags } from "../tags";
 
 export interface PersonInput {
@@ -35,6 +36,7 @@ export async function createPerson(input: PersonInput): Promise<string> {
   if (input.photo) person.photo = input.photo;
   if (typeof input.nextCatchUpAt === "number") person.nextCatchUpAt = input.nextCatchUpAt;
   await db().people.add(person);
+  notify("Person added");
   return person.id;
 }
 
@@ -47,6 +49,7 @@ export async function updatePerson(id: string, input: Partial<PersonInput>): Pro
   if (input.photo !== undefined) changes.photo = input.photo ?? undefined;
   if (input.nextCatchUpAt !== undefined) changes.nextCatchUpAt = input.nextCatchUpAt ?? undefined;
   await db().people.update(id, changes);
+  notify("Changes saved");
 }
 
 /** Removes the person and everything that only makes sense with them. */
@@ -73,4 +76,5 @@ export async function deletePerson(id: string): Promise<void> {
       await d.people.delete(id);
     },
   );
+  notify("Person deleted");
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { LockGate } from "@/components/shell/LockGate";
 import { PwaBoot } from "@/components/shell/PwaBoot";
 import { TabBar } from "@/components/shell/TabBar";
+import { ToastHost } from "@/components/shell/ToastHost";
 import { UpdateBanner } from "@/components/shell/UpdateBanner";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
@@ -28,8 +29,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF8F4" },
-    { media: "(prefers-color-scheme: dark)", color: "#171716" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F5FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#100E1A" },
   ],
 };
 
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </div>
           <TabBar />
           <UpdateBanner />
+          <ToastHost />
         </LockGate>
       </body>
     </html>

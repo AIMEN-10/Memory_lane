@@ -2,12 +2,12 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "quiet";
+type Variant = "primary" | "quiet" | "light";
 type Size = "md" | "sm";
 
 const base =
   "inline-flex items-center justify-center rounded-control font-medium " +
-  "transition-colors duration-quick ease-soft disabled:opacity-50";
+  "transition-[background-color,box-shadow,transform,filter] duration-quick ease-soft active:scale-[0.98] disabled:opacity-50 disabled:shadow-none";
 
 const sizes: Record<Size, string> = {
   md: "min-h-[48px] px-5 text-body",
@@ -15,8 +15,10 @@ const sizes: Record<Size, string> = {
 };
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-accent-ink hover:opacity-90 active:opacity-90",
-  quiet: "border border-hairline border-line bg-surface text-ink hover:bg-sunken active:bg-sunken",
+  primary: "bg-accent-gradient text-accent-ink shadow-glow hover:brightness-110 active:brightness-95",
+  quiet: "border border-hairline border-line bg-surface text-ink shadow-soft hover:bg-sunken active:bg-sunken",
+  // For use on the gradient hero card.
+  light: "bg-white text-[#4a3ab5] shadow-lift hover:bg-white/90 active:bg-white/90",
 };
 
 interface CommonProps {

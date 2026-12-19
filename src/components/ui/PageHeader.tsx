@@ -12,7 +12,7 @@ export function PageHeader({ title, subtitle, action }: PageHeaderProps) {
   return (
     <header className="mb-8 flex items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-title font-semibold">{title}</h1>
+        <h1 className="font-display text-title font-semibold">{title}</h1>
         {subtitle !== undefined && (
           // Reserve the line height so content doesn't shift when it fills in.
           <p className="mt-1 min-h-[1.4rem] text-callout text-muted">{subtitle}</p>

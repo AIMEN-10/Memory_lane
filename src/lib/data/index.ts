@@ -8,3 +8,4 @@ export * from "./dreams";
 export * from "./media";
 export * from "./home";
 export * from "./search";
+export * from "./dashboard";

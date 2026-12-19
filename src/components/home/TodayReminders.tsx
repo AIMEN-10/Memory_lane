@@ -35,7 +35,7 @@ export function TodayReminders() {
       {shown.length === 0 ? (
         <EmptyState>Nothing due today.</EmptyState>
       ) : (
-        <ul className="mt-2 divide-y divide-line">
+        <ul className="mt-3 divide-y divide-line rounded-card border border-hairline border-line bg-surface px-3 shadow-card">
           {shown.map((r) => (
             <ReminderRow key={r.id} reminder={r} personName={r.personId ? names.get(r.personId) : undefined} compact />
           ))}

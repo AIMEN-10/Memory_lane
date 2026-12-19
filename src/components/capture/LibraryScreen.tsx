@@ -9,7 +9,8 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { MediaGrid } from "./MediaGrid";
 
 export function LibraryScreen() {
-  const media = useAllMedia();
+  const all = useAllMedia();
+  const media = all?.filter((m) => m.type !== "audio");
 
   return (
     <Screen>

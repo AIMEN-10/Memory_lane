@@ -32,6 +32,13 @@ class MemoryLaneDB extends Dexie {
       reminders: "id, dueAt, personId",
       media: "id, personId, date",
     });
+
+    // v2: several log entries per day (the `date` index is no longer unique)
+    // and media indexed by type and time, for sound recordings and the dashboard.
+    this.version(2).stores({
+      dailyLogs: "id, date, *personIds",
+      media: "id, personId, date, type, createdAt",
+    });
   }
 }
 

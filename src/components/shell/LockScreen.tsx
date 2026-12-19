@@ -61,13 +61,21 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-canvas px-5">
       <form
-        className="w-full max-w-xs space-y-5 text-center"
+        className="w-full max-w-xs space-y-5 rounded-card border border-hairline border-line bg-surface p-6 text-center shadow-lift"
         onSubmit={(e) => {
           e.preventDefault();
           void attempt(pin);
         }}
       >
-        <h1 className="text-title font-semibold">Memory Lane</h1>
+        <span
+          aria-hidden="true"
+          className="mx-auto flex h-14 w-14 items-center justify-center rounded-[18px] bg-accent-gradient text-accent-ink shadow-glow"
+        >
+          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor">
+            <path d="M12 20.5s-7.5-4.6-7.5-10.4a4.3 4.3 0 0 1 7.5-2.8 4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4Z" />
+          </svg>
+        </span>
+        <h1 className="font-display text-title font-semibold">Memory Lane</h1>
         <label htmlFor="unlock-pin" className="block text-body text-muted">
           Enter your passcode
         </label>

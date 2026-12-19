@@ -27,7 +27,7 @@ export function BackupNudge() {
       <div className="flex gap-2">
         <Link
           href="/settings"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-control bg-accent px-4 text-callout font-medium text-accent-ink hover:opacity-90"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-control bg-accent-gradient px-4 text-callout font-medium text-accent-ink shadow-glow hover:brightness-110"
         >
           Back up now
         </Link>

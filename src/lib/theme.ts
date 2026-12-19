@@ -1,8 +1,8 @@
 export type ThemePref = "system" | "light" | "dark";
 
 const KEY = "ml-theme";
-const LIGHT = "#FAF8F4";
-const DARK = "#171716";
+const LIGHT = "#F7F5FB";
+const DARK = "#100E1A";
 
 export function getThemePref(): ThemePref {
   try {

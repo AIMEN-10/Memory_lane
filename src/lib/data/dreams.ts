@@ -1,7 +1,9 @@
 import { db } from "../db/client";
 import { newId } from "../db/ids";
 import type { Dream } from "../db/schema";
+import { notify } from "../feedback";
 import { normalizeTags } from "../tags";
+import { deleteWithUndo } from "./undo";
 
 export interface DreamInput {
   date: string;
@@ -30,6 +32,7 @@ export async function addDream(input: DreamInput): Promise<string> {
     updatedAt: now,
   };
   await db().dreams.add(dream);
+  notify("Dream saved");
   return dream.id;
 }
 
@@ -40,8 +43,9 @@ export async function updateDream(id: string, input: DreamInput): Promise<void> 
     tags: normalizeTags(input.tags),
     updatedAt: Date.now(),
   });
+  notify("Dream updated");
 }
 
 export async function deleteDream(id: string): Promise<void> {
-  await db().dreams.delete(id);
+  await deleteWithUndo(db().dreams, id, "Dream deleted");
 }

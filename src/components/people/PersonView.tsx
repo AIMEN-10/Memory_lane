@@ -13,6 +13,7 @@ import { Field, TextInput } from "@/components/ui/Field";
 import { Screen } from "@/components/ui/Screen";
 import { Section } from "@/components/ui/Section";
 import { ScreenSkeleton } from "@/components/ui/Skeleton";
+import { AttachedMedia } from "@/components/capture/AttachedMedia";
 import { KeyPointsSection } from "./KeyPointsSection";
 import { NoteComposer } from "./NoteComposer";
 import { PersonTimeline } from "./PersonTimeline";
@@ -45,16 +46,17 @@ export function PersonView() {
         </Link>
       </div>
 
-      <header className="mb-6 flex items-center gap-4">
-        <Avatar name={person.name} photo={person.photo} size="lg" />
-        <div className="min-w-0">
-          <h1 className="break-words text-title font-semibold">{person.name}</h1>
+      <header className="mb-6 overflow-hidden rounded-[28px] border border-hairline border-line bg-surface pb-6 text-center shadow-card">
+        <div aria-hidden="true" className="hero h-28" />
+        <div className="-mt-12 flex flex-col items-center px-5">
+          <Avatar name={person.name} photo={person.photo} size="xl" className="ring-4" />
+          <h1 className="mt-3 break-words font-display text-title font-semibold">{person.name}</h1>
           {person.relation && <p className="text-callout text-muted">{person.relation}</p>}
         </div>
       </header>
 
       {person.tags.length > 0 && (
-        <ul className="mb-6 flex flex-wrap gap-2" aria-label="Tags">
+        <ul className="mb-6 flex flex-wrap justify-center gap-2" aria-label="Tags">
           {person.tags.map((tag) => (
             <li key={tag}>
               <TagPill>{tag}</TagPill>
@@ -103,6 +105,8 @@ export function PersonView() {
           <KeyPointsSection personId={person.id} />
         </div>
       </Section>
+
+      <AttachedMedia personId={person.id} />
 
       <Section title="Timeline">
         <div className="mt-3 mb-4">

@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { deleteNote, updateNoteText, useLogsForPerson, useNotes } from "@/lib/data";
 import type { DailyLog, Note } from "@/lib/db/schema";
-import { dayMiddle, formatDay, formatDayTime } from "@/lib/time";
+import { dayMiddle, formatDay, formatDayTime, formatTimeOfDay } from "@/lib/time";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { IconButton } from "@/components/ui/IconButton";
 import { EditIcon, TrashIcon } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { MoodIcon, moodLabel } from "@/components/log/MoodIcon";
 import { logDayHref } from "@/components/log/links";
-import { InlineConfirm, InlineEditor } from "./InlineParts";
+import { InlineEditor } from "./InlineParts";
 
 type Entry =
   | { kind: "note"; at: number; note: Note }
@@ -27,7 +27,9 @@ export function PersonTimeline({ personId }: { personId: string }) {
       ...(notes ?? []).map((note): Entry => ({ kind: "note", at: note.createdAt, note })),
       ...(logs ?? []).map((log): Entry => ({ kind: "log", at: dayMiddle(log.date), log })),
     ];
-    return merged.sort((a, b) => b.at - a.at);
+    const created = (e: Entry) => (e.kind === "note" ? e.note.createdAt : e.log.createdAt);
+    // Newest first; entries from the same day keep the order they were written in.
+    return merged.sort((a, b) => b.at - a.at || created(b) - created(a));
   }, [notes, logs]);
 
   if (notes === undefined || logs === undefined) return <Skeleton className="mt-2 h-14 w-full" />;
@@ -54,7 +56,7 @@ function LogItem({ log }: { log: DailyLog }) {
         className="block py-3 transition-colors duration-quick ease-soft hover:bg-sunken active:bg-sunken"
       >
         <span className="mb-1 flex items-center gap-2 text-caption text-faint">
-          Daily log &middot; {formatDay(dayMiddle(log.date))}
+          Daily log &middot; {formatDay(dayMiddle(log.date))}, {formatTimeOfDay(log.createdAt)}
           {log.mood && (
             <>
               <MoodIcon mood={log.mood} className="h-4 w-4" />
@@ -73,7 +75,7 @@ function LogItem({ log }: { log: DailyLog }) {
 }
 
 function NoteItem({ note }: { note: Note }) {
-  const [mode, setMode] = useState<"view" | "edit" | "delete">("view");
+  const [mode, setMode] = useState<"view" | "edit">("view");
 
   return (
     <li className="py-3">
@@ -96,18 +98,11 @@ function NoteItem({ note }: { note: Note }) {
               <IconButton label="Edit note" onClick={() => setMode("edit")}>
                 <EditIcon />
               </IconButton>
-              <IconButton label="Delete note" onClick={() => setMode("delete")}>
+              <IconButton label="Delete note" onClick={() => deleteNote(note.id)}>
                 <TrashIcon />
               </IconButton>
             </div>
           </div>
-          {mode === "delete" && (
-            <InlineConfirm
-              message="Delete this note?"
-              onConfirm={() => deleteNote(note.id)}
-              onCancel={() => setMode("view")}
-            />
-          )}
         </>
       )}
     </li>

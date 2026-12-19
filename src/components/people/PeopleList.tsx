@@ -80,22 +80,20 @@ export function PeopleList() {
       {visible.length === 0 ? (
         <EmptyState>No one matches that.</EmptyState>
       ) : (
-        <ul className="mt-2 divide-y divide-line">
-          {visible.map((person) => (
-            <li key={person.id}>
+        <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
+          {visible.map((person, i) => (
+            <li key={person.id} className="animate-rise" style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}>
               <Link
                 href={personHref(person.id)}
-                className="flex min-h-[4.5rem] items-center gap-4 py-2 transition-colors duration-quick ease-soft hover:bg-sunken active:bg-sunken"
+                className="flex h-full flex-col items-center rounded-card border border-hairline border-line bg-surface px-3 py-5 text-center shadow-card transition-[transform,box-shadow] duration-quick ease-soft hover:shadow-lift active:scale-[0.98]"
               >
-                <Avatar name={person.name} photo={person.photo} />
-                <span className="min-w-0">
-                  <span className="block truncate font-medium">{person.name}</span>
-                  {(person.relation || person.tags.length > 0) && (
-                    <span className="block truncate text-callout text-muted">
-                      {person.relation || person.tags.join(", ")}
-                    </span>
-                  )}
-                </span>
+                <Avatar name={person.name} photo={person.photo} size="lg" />
+                <span className="mt-3 block w-full truncate font-medium">{person.name}</span>
+                {(person.relation || person.tags.length > 0) && (
+                  <span className="block w-full truncate text-callout text-muted">
+                    {person.relation || person.tags.join(", ")}
+                  </span>
+                )}
               </Link>
             </li>
           ))}
