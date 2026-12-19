@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design tokens. Colours are space-separated RGB channels so Tailwind can apply
+  opacity (e.g. bg-canvas/85).
+
+  Theme: follows the system by default. A manual choice sets data-theme="light"
+  or "dark" on <html> (see lib/theme.ts), which wins over the system setting.
+*/
+:root {
+  color-scheme: light dark;
+
+  --canvas: 250 248 244; /* warm off-white */
+  --surface: 255 254 252;
+  --sunken: 241 238 232;
+  --ink: 38 38 42; /* charcoal */
+  --muted: 94 91 85;
+  --faint: 112 108 100;
+
+  --accent: 63 107 87; /* muted sage */
+  --accent-text: 52 94 75;
+  --accent-ink: 255 255 255;
+  --accent-soft: 227 237 231;
+
+  --line: 38 38 42;
+  --line-alpha: 0.1;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: 23 23 22;
+  --surface: 31 31 30;
+  --sunken: 41 41 39;
+  --ink: 236 234 229;
+  --muted: 169 166 158;
+  --faint: 140 137 130;
+
+  --accent: 141 183 161;
+  --accent-text: 141 183 161;
+  --accent-ink: 16 32 25;
+  --accent-soft: 34 48 41;
+
+  --line: 255 255 255;
+  --line-alpha: 0.1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --canvas: 23 23 22;
+    --surface: 31 31 30;
+    --sunken: 41 41 39;
+    --ink: 236 234 229;
+    --muted: 169 166 158;
+    --faint: 140 137 130;
+
+    --accent: 141 183 161;
+    --accent-text: 141 183 161;
+    --accent-ink: 16 32 25;
+    --accent-soft: 34 48 41;
+
+    --line: 255 255 255;
+    --line-alpha: 0.1;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--faint) / 0.5) transparent;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-body text-ink antialiased;
+    touch-action: manipulation;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::placeholder {
+    @apply text-faint;
+    opacity: 1;
+  }
+
+  /* One visible, consistent focus treatment for keyboard users. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent-text));
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+
+  ::selection {
+    background: rgb(var(--accent-soft));
+  }
+
+  dialog {
+    color: inherit;
+  }
+}
+
+/*
+  Windows shows a classic scrollbar. On wide windows (centred column + sidebar)
+  reserve its space so pages don't jump sideways between short and long screens.
+  On narrow windows the bottom bar must span the full width instead.
+*/
+@media (min-width: 768px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+/* Mouse users expect a hand cursor on clickable things. */
+@layer base {
+  button:not(:disabled),
+  [role="button"],
+  [role="radio"],
+  [role="checkbox"],
+  summary,
+  select,
+  input[type="date"],
+  input[type="time"],
+  input[type="file"],
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Respect reduced motion: no transitions or animations at all. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Windows High Contrast: background tints are dropped, so mark state with outlines. */
+@media (forced-colors: active) {
+  [aria-pressed="true"],
+  [aria-checked="true"],
+  [aria-current="page"],
+  [aria-current="date"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
